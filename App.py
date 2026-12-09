@@ -1,6 +1,6 @@
 import streamlit as st
 from engine import assess_release, DECISION_RULES
-
+from demo_data import load_demo_data
 from database import (
     init_db,
     save_assessment,
@@ -201,6 +201,48 @@ if page == "Dashboard":
     )
 
     col1, col2, col3, col4 = st.columns(4)
+
+    with st.expander("🧪 Demonstration Workspace"):
+
+        st.write(
+            "Explore RR-DSS using preconfigured "
+            "simulated banking software release scenarios."
+        )
+
+        st.caption(
+            "These records are synthetic and intended "
+            "for academic demonstration only."
+        )
+
+        if st.button(
+            "Load Demo Data",
+            type="primary",
+            key="load_demo_data"
+        ):
+
+            try:
+
+                added = load_demo_data()
+
+                if added > 0:
+
+                    st.success(
+                        f"{added} simulated assessments "
+                        "loaded successfully."
+                    )
+
+                else:
+
+                    st.info(
+                        "Demo data already exists. "
+                        "No duplicate records were added."
+                    )
+
+            except Exception as error:
+
+                st.error(
+                    f"Unable to load demo data: {error}"
+                )
 
     stats = get_dashboard_stats()
 
